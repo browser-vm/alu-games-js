@@ -1,0 +1,80 @@
+{
+  "name": "alu-games-sdk",
+  "version": "1.0.0",
+  "description": "Embed browser games with a simple API - compatible with HTML, React, and Node.js",
+  "type": "module",
+  "main": "dist/vanilla/index.js",
+  "module": "dist/vanilla/index.esm.js",
+  "types": "dist/types/index.d.ts",
+  "unpkg": "dist/vanilla/index.umd.js",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/vanilla/index.esm.js",
+      "require": "./dist/vanilla/index.js"
+    },
+    "./react": {
+      "types": "./dist/types/react/index.d.ts",
+      "import": "./dist/react/index.esm.js",
+      "require": "./dist/react/index.js"
+    },
+    "./node": {
+      "types": "./dist/types/node/index.d.ts",
+      "import": "./dist/node/index.js",
+      "require": "./dist/node/index.js"
+    },
+    "./games/*": {
+      "types": "./dist/types/games/*.d.ts",
+      "import": "./dist/games/*/index.esm.js",
+      "require": "./dist/games/*/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:vanilla && npm run build:react && npm run build:node",
+    "build:vanilla": "vite build --config vite.vanilla.config.ts",
+    "build:react": "vite build --config vite.react.config.ts",
+    "build:node": "tsc -p tsconfig.node.json",
+    "build:types": "tsc --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "games",
+    "browser-games",
+    "embed",
+    "web-games",
+    "html5-games",
+    "sdk",
+    "react"
+  ],
+  "author": "Alex Scott",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10",
+    "vite-plugin-dts": "^3.6.4"
+  },
+  "dependencies": {}
+}
